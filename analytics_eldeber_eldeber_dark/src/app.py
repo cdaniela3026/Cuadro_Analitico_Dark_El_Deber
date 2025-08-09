@@ -1,10 +1,16 @@
 import streamlit as st, pandas as pd
+import plotly.express as px
+import sys
 from pathlib import Path
 from datetime import date, timedelta
 from utils.formatting import inject_css, trend_card
 from utils.charts import branded_bar, brand_color, world_choropleth
-import plotly.express as px
+
 st.set_page_config(page_title='Cuadro Analítico - El Deber', layout='wide', page_icon='📊')
+BASE = Path(__file__).parent.resolve()
+sys.path.insert(0, str(BASE))          # para imports desde raíz
+sys.path.insert(0, str(BASE / "src"))  # para imports desde src
+
 BASE_DIR=Path(__file__).resolve().parents[1]; DATA_DIR=BASE_DIR/'data'/'sample'; ASSETS_DIR=BASE_DIR/'assets'
 left,right=st.columns([1,6]); left.image(str(ASSETS_DIR/'logo_el_deber.png'), width=180); right.markdown("<h1 style='margin-top:0.2rem'>Cuadro Analítico - El Deber</h1>", unsafe_allow_html=True); right.caption('Tema dark + acentos por red.')
 st.sidebar.header('Filtros'); quick=st.sidebar.radio('Rango rápido',['7 días','14 días','30 días','Personalizado'], index=2)
